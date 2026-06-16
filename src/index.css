@@ -1,0 +1,476 @@
+@import '@trimble-oss/moduswebcomponents/modus-wc-styles.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --padding-card: 1rem;
+}
+
+body {
+  background-color: var(--modus-wc-color-base-page);
+  color: var(--modus-wc-color-base-content);
+}
+
+p {
+  margin-bottom: 0;
+}
+
+/* Index page — thumbnail card hover effects */
+.thumb-card {
+  position: relative;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.thumb-img {
+  transition: transform 0.35s ease;
+}
+
+/* Highlighted variant — used on the Index page grid. Cards lift, get a
+   Trimble-rainbow glow, a primary-color inner ring, and the thumbnail
+   subtly zooms on hover. */
+.thumb-card--highlight::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 8px;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    #00d7c0 0%,
+    #009afe 33%,
+    #4a00ff 55%,
+    #ff2092 78%,
+    #ff00d3 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.thumb-card--highlight:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.12),
+    0 4px 10px rgba(0, 0, 0, 0.06);
+}
+.thumb-card--highlight:hover::before {
+  opacity: 1;
+}
+.thumb-card--highlight:hover .thumb-img {
+  transform: scale(1.04);
+}
+.thumb-card--highlight:focus-visible {
+  outline: none;
+}
+.thumb-card--highlight:focus-visible::before {
+  opacity: 1;
+}
+
+.modus-wc-card {
+  margin-bottom: var(--modus-wc-spacing-xl);
+}
+
+modus-wc-icon .modus-icons.modus-wc-icon--xs,
+modus-wc-icon .modus-icons-outlined.modus-wc-icon--xs,
+modus-wc-icon .modus-icons-solid.modus-wc-icon--xs {
+  font-size: 0.875rem;
+}
+
+modus-wc-button[style*="width: 100%"] button.modus-wc-btn {
+  width: 100%;
+}
+
+button.modus-wc-btn.modus-wc-btn-neutral.modus-wc-btn-outline {
+  background-color: rgba(241, 241, 246, 1);
+  border-width: 0px;
+  border-color: rgba(0, 0, 0, 0);
+  border-style: none;
+  border-image: none;
+}
+
+/* Creative 3 — custom-sized back button (28px, between Modus xs and sm). */
+.creative3-back-btn button.modus-wc-btn {
+  min-height: 28px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* ── AI Insight Marker ──────────────────────────────────────────── */
+.ai-marker {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rainbow-orb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00D7C0 0%, #009AFE 33%, #4A00FF 55%, #FF2092 78%, #FF00D3 100%);
+  box-shadow: 0 4px 12px rgba(74, 0, 255, 0.35), 0 2px 4px rgba(0, 0, 0, 0.15);
+  color: #fff;
+  z-index: 2;
+  transition: transform 0.2s ease;
+}
+
+.ai-marker:hover .rainbow-orb {
+  transform: scale(1.08);
+}
+
+.rainbow-pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  margin-left: -18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00D7C0 0%, #009AFE 33%, #4A00FF 55%, #FF2092 78%, #FF00D3 100%);
+  opacity: 0.6;
+  z-index: 1;
+  animation: rainbowPulse 1.8s ease-out infinite;
+}
+
+.rainbow-pulse-ring-delay {
+  animation-delay: 0.9s;
+}
+
+@keyframes rainbowPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ── Pro 6 — cyan pulse marker ──────────────────────────────────────
+   Cyan sibling of .ai-marker. Reuses the rainbowPulse keyframes for
+   the expanding rings; only the colour is overridden.  Used to mark
+   the centroid of an AI-edited area in a 3-D viewport so the user
+   can click it to reveal the explanation card. */
+.cyan-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.cyan-marker .cyan-orb {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--modus-wc-color-info, #1FB1A7);
+  box-shadow:
+    0 4px 12px rgba(31, 177, 167, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.15);
+  color: #fff;
+  z-index: 2;
+  transition: transform 0.18s ease;
+}
+
+.cyan-marker:hover .cyan-orb,
+.cyan-marker[aria-pressed='true'] .cyan-orb {
+  transform: scale(1.1);
+}
+
+.cyan-pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  margin-left: -18px;
+  border-radius: 50%;
+  background: var(--modus-wc-color-info, #1FB1A7);
+  opacity: 0.55;
+  z-index: 1;
+  animation: rainbowPulse 1.8s ease-out infinite;
+}
+
+.cyan-pulse-ring-delay {
+  animation-delay: 0.9s;
+}
+
+/* ── AI Preview Pill ────────────────────────────────────────────── */
+.ai-preview-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 10px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  transform-origin: bottom center;
+  transition: opacity 0.18s ease, scale 0.18s ease;
+  scale: 0.94;
+  white-space: nowrap;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.ai-preview-pill.visible {
+  opacity: 1;
+  scale: 1;
+}
+
+.ai-preview-pill::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: translateX(-50%) rotate(45deg);
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.04);
+  z-index: -1;
+}
+
+.ai-preview-pill .pill-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #00D7C0 0%, #009AFE 33%, #4A00FF 55%, #FF2092 78%, #FF00D3 100%);
+  flex-shrink: 0;
+}
+
+.ai-preview-pill .pill-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.2;
+}
+
+.ai-preview-pill .pill-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #101828;
+}
+
+.ai-preview-pill .pill-hint {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #6a6e79;
+  letter-spacing: 0.2px;
+}
+
+/* ── Creative 6 — Strategy fade swap ────────────────────────────── */
+@keyframes creative6FadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.creative6-fade {
+  animation: creative6FadeIn 0.28s ease-out;
+}
+
+/* Animated rainbow shimmer on just the outer border line — matches
+   Creative 1's palindrome cadence (3.6 s ease-in-out) so every AI
+   artifact in the app shimmers in the same rhythm. The gradient is
+   sized 200 % wide so it can scroll across the border without
+   revealing seams. */
+@keyframes creative6BorderShimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.creative6-card-glow {
+  animation: creative6BorderShimmer 3.6s ease-in-out infinite;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.10);
+}
+
+/* ── Creative 5 — Concept Studio ────────────────────────────────── */
+@keyframes conceptPulse {
+  0% {
+    transform: translateY(8px) scale(0.97);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(0) scale(1.01);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.concept-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10), 0 4px 8px rgba(0, 0, 0, 0.06) !important;
+  opacity: 1 !important;
+}
+
+.concept-card:focus-visible {
+  outline: 2px solid var(--modus-wc-color-primary, #0063a3);
+  outline-offset: 2px;
+}
+
+/* ── Creative 3 — Prompt Bar transparent input ──────────────────── */
+/* Modus text input renders in the light DOM (no shadow root), so we
+   target its descendants directly. The rainbow gradient on the outer
+   container is the only border we want; everything inside must be
+   transparent and stripped of default chrome.                       */
+.prompt-bar-input,
+.prompt-bar-input modus-wc-text-input,
+.prompt-bar-input modus-wc-text-input * {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.prompt-bar-input {
+  --modus-wc-color-base-100: transparent;
+  --modus-wc-color-base-page: transparent;
+}
+
+.prompt-bar-input modus-wc-text-input .modus-wc-input,
+.prompt-bar-input modus-wc-text-input label,
+.prompt-bar-input modus-wc-text-input .input,
+.prompt-bar-input modus-wc-text-input .input-sm,
+.prompt-bar-input modus-wc-text-input .input-md,
+.prompt-bar-input modus-wc-text-input .input-lg {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  line-height: 30px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* The real text field — force 12px font-size for both typed text and
+   placeholder so it never inherits Modus's size-based defaults
+   (sm=14px, md=14px, lg=18px).                                       */
+.prompt-bar-input modus-wc-text-input input,
+.prompt-bar-input modus-wc-text-input input.input-sm,
+.prompt-bar-input modus-wc-text-input input.input-md,
+.prompt-bar-input modus-wc-text-input input.input-lg {
+  font-size: 12px !important;
+  line-height: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.prompt-bar-input modus-wc-text-input input::placeholder,
+.prompt-bar-input modus-wc-text-input input.input-sm::placeholder,
+.prompt-bar-input modus-wc-text-input input.input-md::placeholder,
+.prompt-bar-input modus-wc-text-input input.input-lg::placeholder {
+  font-size: 12px !important;
+  line-height: 30px !important;
+}
+
+.prompt-bar-input modus-wc-text-input input:focus,
+.prompt-bar-input modus-wc-text-input input:focus-visible,
+.prompt-bar-input modus-wc-text-input .modus-wc-input:focus-within {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* ── Creative 7 — hide chat scrollbar chrome ────────────────────── */
+.creative7-chat-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.creative7-chat-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ── Creative 7 — shimmering rainbow border on the plan card.
+   Matches Creative 5's padding-wrap border (rounded-2xl + p-[2px] +
+   diagonal 135° gradient), but the gradient is sized 200% × 200% and
+   slowly scrolled diagonally so the colours drift along the same axis
+   as the gradient itself — giving the border a quiet glow without
+   changing its thickness.                                              */
+@keyframes creative7RainbowShimmer {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+.creative7-plan-card-glow {
+  animation: creative7RainbowShimmer 4s ease-in-out infinite;
+  /* Neutral dual-layer elevation — same two-layer pattern as
+     Creative 5's card (0 20px 50px / 0 6px 16px), scaled down for
+     this ~464px-wide chat card so the lift feels proportionate. */
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.14),
+    0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Pro 6 — rainbow border glitter on the AI-edit card ───────────
+   Reuses Creative 7's diagonal shimmer keyframes so every AI artifact
+   in the app glitters with the same cadence. The Pro 6 card keeps
+   its own bespoke drop-shadow (set inline) — only the border-gradient
+   scrolling animation comes from this class.                         */
+.pro6-card-glow {
+  animation: creative7RainbowShimmer 4s ease-in-out infinite;
+}
+
